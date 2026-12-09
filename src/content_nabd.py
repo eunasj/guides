@@ -204,7 +204,7 @@ FAQ = [
 
 SUPPORT = {
     "whatsapp": "201152006117",  # digits only, international format
-    "email": "eunas.j@gmail.com",
+    "email": "eunas.ja@gmail.com",
     # first line is a tag so support chats can be sorted automatically later
     "message": "#nabd-support\nمرحبًا، أحتاج مساعدة في قالب نبض.\nHi, I need help with the Nabd theme.\nرابط المتجر / Store link: ",
     "hours": {"ar": "الأحد إلى الخميس، 9 صباحًا إلى 6 مساءً بتوقيت السعودية", "en": "Sunday to Thursday, 9am to 6pm KSA time"},
