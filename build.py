@@ -424,7 +424,7 @@ def build_pages(th: Theme, lang):
     P.append(Page("support", A("الدعم", "Support"),
         A("أرسل رابط متجرك وصورة من الشاشة، ونرد خلال ساعات العمل. الدعم يشمل القالب وإعداداته، أما الدفع والشحن والتطبيقات فمن دعم زد.",
           "Send your store link and a screenshot; we reply during working hours. Support covers the theme and its settings. Payments, shipping and apps go to Zid support."),
-        f'<pre class="term ltr"><span class="grn">$</span> whatsapp --support\nnumber   {e(num)}\nhours    {e(L(C.SUPPORT["hours"], "en"))}\nreply    {e(L(C.SUPPORT["reply"], "en"))}\nlangs    ar, en</pre>'
+        f'<pre class="term ltr"><span class="grn">$</span> whatsapp --support\nnumber   <a href="{wa_href('../')}">{e(num)}</a>\nemail    <a href="mailto:{C.SUPPORT['email']}">{C.SUPPORT['email']}</a>\nhours    {e(L(C.SUPPORT["hours"], "en"))}\nreply    {e(L(C.SUPPORT["reply"], "en"))}\nlangs    ar, en</pre>'
         + "<p>" + A("قبل أن تراسلنا جرّب: حدّث الصفحة بعد النشر، وتأكد أنك تعدّل اللغة الصحيحة.", "Before you write: refresh after publishing, and check you're editing the right language.") + "</p>",
         group="help", file="support.md"))
 
@@ -462,7 +462,8 @@ WA_SVG = '<svg width="0" height="0" style="position:absolute"><symbol id="wa" vi
 
 def wa_href(depth):
     n = C.SUPPORT["whatsapp"]
-    return f"https://wa.me/{n}" if n else f"{depth}nabd/support.html"
+    from urllib.parse import quote
+    return f"https://wa.me/{n}?text={quote(C.SUPPORT['message'])}" if n else f"{depth}nabd/support.html"
 
 def shell(lang, title, body, depth, alt_href, desc=""):
     d = "rtl" if lang == "ar" else "ltr"
