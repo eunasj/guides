@@ -465,6 +465,21 @@ def wa_href(depth):
     from urllib.parse import quote
     return f"https://wa.me/{n}?text={quote(C.SUPPORT['message'])}" if n else f"{depth}nabd/support.html"
 
+SITE = "https://eunasj.github.io/guides/"
+
+def og_tags(lang, title, desc):
+    img = f"{SITE}assets/img/og-nabd-{lang}.jpg"
+    return (f'<meta property="og:type" content="website">\n'
+            f'<meta property="og:site_name" content="Eunas.J guides">\n'
+            f'<meta property="og:locale" content="{"ar_SA" if lang == "ar" else "en_US"}">\n'
+            f'<meta property="og:title" content="{e(title)}">\n'
+            f'<meta property="og:description" content="{e(desc)}">\n'
+            f'<meta property="og:image" content="{img}">\n'
+            f'<meta property="og:image:width" content="1200">\n'
+            f'<meta property="og:image:height" content="630">\n'
+            f'<meta name="twitter:card" content="summary_large_image">\n'
+            f'<meta name="twitter:image" content="{img}">')
+
 def shell(lang, title, body, depth, alt_href, desc=""):
     d = "rtl" if lang == "ar" else "ltr"
     other = OTHER[lang]
@@ -477,6 +492,7 @@ def shell(lang, title, body, depth, alt_href, desc=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+{og_tags(lang, title, desc)}
 <link rel="alternate" hreflang="{other}" href="{alt_href}">
 <link rel="stylesheet" href="{depth}../assets/site.css">
 <script>window.GUIDE={{lang:"{lang}",base:"{depth}"}}</script>
