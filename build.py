@@ -467,8 +467,8 @@ def wa_href(depth):
 
 SITE = "https://eunasj.github.io/guides/"
 
-def og_tags(lang, title, desc):
-    img = f"{SITE}assets/img/og-nabd-{lang}.jpg"
+def og_tags(lang, title, desc, theme="nabd"):
+    img = f"{SITE}assets/img/og-{theme}-{lang}.jpg"
     return (f'<meta property="og:type" content="website">\n'
             f'<meta property="og:site_name" content="Eunas.J guides">\n'
             f'<meta property="og:locale" content="{"ar_SA" if lang == "ar" else "en_US"}">\n'
@@ -480,7 +480,7 @@ def og_tags(lang, title, desc):
             f'<meta name="twitter:card" content="summary_large_image">\n'
             f'<meta name="twitter:image" content="{img}">')
 
-def shell(lang, title, body, depth, alt_href, desc=""):
+def shell(lang, title, body, depth, alt_href, desc="", theme="nabd"):
     d = "rtl" if lang == "ar" else "ltr"
     other = OTHER[lang]
     lang_sw = (f'<div class="lang"><a href="{alt_href if lang == "en" else "#"}" class="{"on" if lang == "ar" else ""}" hreflang="ar">ع</a>'
@@ -492,7 +492,7 @@ def shell(lang, title, body, depth, alt_href, desc=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-{og_tags(lang, title, desc)}
+{og_tags(lang, title, desc, theme)}
 <link rel="alternate" hreflang="{other}" href="{alt_href}">
 <link rel="stylesheet" href="{depth}../assets/site.css">
 <script>window.GUIDE={{lang:"{lang}",base:"{depth}"}}</script>
@@ -510,7 +510,7 @@ def shell(lang, title, body, depth, alt_href, desc=""):
 {body}
 <footer><div class="in">
   <span class="ltr">© Eunas.J · <a href="{PORTFOLIO}">eunasj.github.io</a></span>
-  <span><a href="{depth}nabd/changelog.html">{t("changelog", lang)}</a> · <a href="{depth}nabd/changelog.html#lic">{t("licences", lang)}</a></span>
+  <span><a href="{depth}{theme}/changelog.html">{t("changelog", lang)}</a> · <a href="{depth}{theme}/changelog.html#lic">{t("licences", lang)}</a></span>
 </div></footer>
 <a class="fab" href="{wa_href(depth)}" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
 </body>
@@ -570,7 +570,7 @@ def render_hub(lang):
     <div class="cmd ltr"><span class="p"><b>merchant@zid</b>:~$</span> cd ~/guides &amp;&amp; cat README</div>
     <h1>{A("أدلة قوالب <em>Eunas.J</em> لمتاجر زد", "Guides for <em>Eunas.J</em> themes on Zid")}</h1>
     <p>{A("كل ما تحتاجه لتشغيل متجرك بقوالبنا: التثبيت، المتاجر الجاهزة، الأقسام، المواسم والتخصيص. بالعربية والإنجليزية، ومعك الدعم على واتساب.", "Everything you need to run your store on our themes: install, presets, sections, seasons and customisation. In Arabic and English, with support on WhatsApp.")}</p>
-    <div class="btns"><a class="btn solid" href="nabd/index.html">{A("دليل نبض", "Nabd guide")} →</a><a class="btn" href="nabd/support.html">{A("الدعم", "Support")}</a></div>
+    <div class="btns"><a class="btn solid" href="nabd/index.html">{A("دليل نبض", "Nabd guide")} →</a><a class="btn" href="nabd-landing/index.html">{A("دليل صفحة الهبوط", "Landing page guide")}</a></div>
   </div>
   <div class="tree ltr"><span class="dim">~/guides</span>
 ├── <a class="d" href="nabd/index.html">nabd/</a>               <span class="grn">v{C.THEME["version"]}</span>
@@ -581,11 +581,17 @@ def render_hub(lang):
 │   ├── <a href="nabd/seasons.html" class="amb">09-seasons.md</a>
 │   ├── <a href="nabd/sections.html">12-sections/</a>       <span class="dim">41 files</span>
 │   └── <a href="nabd/faq.html">14-faq.md</a>
+├── <a class="d" href="nabd-landing/index.html">nabd-landing/</a>       <span class="grn">v1.0</span>
+│   ├── <a href="nabd-landing/install.html">01-install.md</a>
+│   ├── <a href="nabd-landing/presets.html">03-presets.md</a>
+│   ├── <a href="nabd-landing/guide-first-page.html" class="amb">guides/</a>            <span class="dim">6 files</span>
+│   └── <a href="nabd-landing/sections.html">07-sections/</a>       <span class="dim">16 files</span>
 └── <span class="dim">next-theme/          {A("قريبًا", "soon")}</span></div>
 </section>
 <div class="sh"><div class="cmd ltr"><span class="p"><b>merchant@zid</b>:~/guides$</span> ls --themes</div></div>
 <div class="themes">
   <a class="th" href="nabd/index.html"><img src="../assets/img/hero.jpg" alt=""><div class="b"><h3><span>{e(L(C.THEME["name"], lang))}</span><span class="tagv ltr">v{C.THEME["version"]}</span></h3><p>{e(L(C.THEME["tag"], lang))}</p></div></a>
+  <a class="th" href="nabd-landing/index.html"><img src="../assets/landing/preset-single-{lang}.jpg" alt=""><div class="b"><h3><span>{A("نبض · صفحة هبوط", "Nabd Landing")}</span><span class="tagv ltr">v1.0</span></h3><p>{A("صفحة هبوط لمنتج واحد بتصميم نبض: واجهة كبيرة، بطاقات مصوّرة للأحجام، و19 قالبًا جاهزًا منها 13 موسمًا.", "A single-product landing page in the Nabd design: big hero, picture cards for sizes, and 19 presets including 13 seasons.")}</p></div></a>
   <div class="th soon"><span><span class="ltr">mkdir next-theme/</span><br>{A("القالب القادم، قريبًا", "The next theme, coming soon")}</span></div>
 </div>
 </main>"""
@@ -635,6 +641,7 @@ def search_index(pages, lang):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--theme", default=str(Path.home() / "Projects/zid/themes/nabd-theme"))
+    ap.add_argument("--landing", default=str(Path.home() / "Projects/zid/themes/nabd-landing"))
     args = ap.parse_args()
     th = Theme(Path(args.theme))
     missing = [g for _, _, ids in C.SECTION_GROUPS for g in ids if g not in th.sections]
@@ -660,6 +667,8 @@ def main():
     (OUT / "index.html").write_text("""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Eunas.J guides</title>
 <script>var l=(navigator.language||'ar').slice(0,2)==='en'?'en':'ar';try{l=localStorage.getItem('guide-lang')||l}catch(e){}location.replace(l+'/index.html')</script>
 <meta http-equiv="refresh" content="0; url=ar/index.html"></head><body><a href="ar/index.html">العربية</a> · <a href="en/index.html">English</a></body></html>""")
+    import landing
+    count += landing.build(OUT, Path(args.landing))
     (OUT / ".nojekyll").write_text("")
     print(f"built {count} pages in {OUT}")
 
